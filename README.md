@@ -1,35 +1,32 @@
-# Projekt - Movie API med Autentisering och Swagger Dokumentation
+# Movie API with JWT authentication
 
-## Förutsättningar
+A Spring Boot REST API for managing movies, with user sign-up and login secured by Spring Security and JWT. Data is stored in an H2 file database and the API is documented with Swagger (springdoc-openapi).
 
-Att ni installerat relevanta programvaror och verktyg som används i kursen.
+Built as a course assignment in a 2024 Java/Spring Boot course. The assignment brief is in [requirements.md](requirements.md) and [Instructions.md](Instructions.md) (Swedish), and a short write-up is in [documentation/personal_reflections.md](documentation/personal_reflections.md).
 
-## Kravspecifikation
+## Features
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+- `POST /auth/signup` and `POST /auth/login` (login returns a JWT)
+- CRUD on `/api/movies` (`GET`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}`) plus `POST /api/movies/addPredefinedMovies` to seed sample data
+- Passwords hashed with BCrypt; JWT filter in front of protected endpoints
+- Global exception handler for bad credentials and expired or invalid tokens
+- Swagger UI and H2 console (`/h2-console`)
 
-## Rättning
+## Tech stack
 
-- Rättning kommer ske automatiskt i pipelinen.
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](documentation/personal_reflections.md) i mappen `documentation`.
+Java 21, Spring Boot 3.2 (Web, Data JPA, Security), JJWT, H2, Lombok, springdoc-openapi, Maven.
 
-## Sista inlämningstid
+## Running it
 
-Lämna in uppgiften senast den `2024-06-03` kl. `23:59:59`.
+1. Fill in the empty values in `src/main/resources/application.properties`: `spring.datasource.url`, `server.port`, `security.jwt.secret-key` and `security.jwt.expiration-time`.
+2. Start the app:
 
-* Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-* Om ni inte lämnar in något alls får ni IG på er inlämning.
-* Om ni inte lämnar in i tid är högsta möjliga betyg G.
-* Inlämningar ska ske via SchoolHub´s plattform på [gitlab.dsve.se](https://gitlab.dsve.se/)
+   ```bash
+   ./mvnw spring-boot:run
+   ```
 
-## Frågor
+3. Example requests are in `generated-requests.http`.
 
-Återkom till utbildaren via Google Meet/Teams/Discord eller maila mig på `marmed02@gafe.molndal.se`.
+## Status
 
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av Discord kanalen för frågor och svar._
-
-## Licens
-
-Licensen finns i filen [LICENSE.md](LICENSE).
+Finished course assignment, not maintained. The `.gitlab-ci.yml` pipeline belongs to the course's GitLab grading setup and does not run on GitHub.
